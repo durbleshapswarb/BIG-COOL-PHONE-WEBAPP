@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Eaglercraft (EaglercraftX) is a browser-based port of Minecraft Java Edition 1.8.8 that runs entirely in your web browser with no downloads or installations required. This unofficial port, powered by EaglercraftX, brings the complete Minecraft 1.8.8 experience to any device including Chromebooks, PCs, Macs, and mobile devices. Features full multiplayer support, custom servers, and all the gameplay mechanics of the original Java Edition.">
+	<meta name="keywords" content="eaglercraft, eaglercraftx, minecraft, 1.8, 1.8.8, minecraft online, browser game, play minecraft free, minecraft web, online minecraft, chromebook minecraft, free minecraft, multiplayer minecraft, minecraft pvp, eaglercraft 1.8">
+	<meta name="author" content="q13x">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://eaglercraft.q13x.com/1.8.8_2/js/">
+
+	<title>Eaglercraft 1.8.8</title>
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://eaglercraft.q13x.com/1.8.8_2/js/">
+	<meta property="og:title" content="Minecraft 1.8.8 - EaglercraftX | Eaglercraft Browser Port">
+	<meta property="og:description" content="Eaglercraft (EaglercraftX) is a browser-based port of Minecraft Java Edition 1.8.8 that runs entirely in your web browser. No downloads required. This unofficial port powered by EaglercraftX features full multiplayer support, custom servers, and works on any device.">
+	<meta property="og:image" content="images/favicon_1.ico">
+	<meta property="og:site_name" content="EaglercraftX Distributions">
+	<meta property="og:locale" content="en-US">
+
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://eaglercraft.q13x.com/1.8.8_2/js/">
+	<meta name="twitter:title" content="Minecraft 1.8.8 - EaglercraftX | Eaglercraft Browser Port">
+	<meta name="twitter:description" content="Eaglercraft (EaglercraftX) is a browser-based port of Minecraft Java Edition 1.8.8. Runs entirely in your web browser with no downloads. Unofficial port powered by EaglercraftX with full multiplayer support.">
+	<meta name="twitter:image" content="images/favicon_1.ico">
+
+	<link type="image/ico" rel="shortcut icon" href="images/favicon.ico">
+	<!-- q13x's caching EaglercraftX loader, made with lots of love. <3 -->
+	<script type="text/javascript" src="js/launcher.js"></script>
+	<script type="text/javascript" src="js/util.js"></script>
+	<script type="text/javascript" src="js/wispcraft.js"></script>
+	<script type="text/javascript" src="js/largeEPK.js"></script>
+	<script type="text/javascript" src="js/sha256.js"></script>
+	<script type="text/javascript">
+		"use strict";
+		window.addEventListener("load", async () => {
+			if (document.location.href.startsWith("file:")) {
+				alert("HTTP please, do not open this file locally, run a local HTTP server and load it via HTTP");
+			} else {
+				try {
+					checkServiceWorker()
+					const [js, epk] = ([
+						await loadCachedAssetUI("javascript/meta.json", false, "1.8.8-js"),
+						await loadCachedAssetUI("game-assets/meta.json", true, "1.8.8-js")
+					])
+					const relayId = Math.floor(Math.random() * 4);
+					const params = {
+						demoMode: false,
+						container: "game_frame",
+						assetsURI: epk,
+						localesURI: "lang/",
+						worldsDB: "worlds",
+						...(await (await fetch("/list.json")).json())
+					};
+					await new Promise(res => {
+						(async () => {
+							await window.wispcraftServerReady
+							res()
+						})()
+						setTimeout(() => res(), 1500)
+					})
+					params.relays[Math.round(Math.random() * (params.relays.length - 1))].primary = true;
+					parseParams(params);
+					launch(utf8ToString(js), params)
+				} catch (err) {
+					window.alert("Something went wrong, try clearing your browser cache/data?\n---\n" + err.stack ?? err)
+
+				}
+			}
+		});
+	</script>
+<style id="bodyStyle">
+	body {
+		margin: 0;
+		width: 100vw;
+		height: 100vh;
+		overflow: hidden;
+	}
+</style></head>
+
+
+<body id="game_frame">
+	<div style="margin:0px;width:100%;height:100%;font-family:sans-serif;display:flex;align-items:center;user-select:none;" id="loading-div">
+		<div style="margin:auto;text-align:center;">
+			<h2 id="action-block">Checking for updates...</h2>
+			<h2 id="context-block">(this may take a while)</h2>
+			<div style="border:2px solid black;width:100%;height:15px;padding:1px;margin-bottom:20vh;font-family: Arial, sans-serif;font-weight: bold;" hidden="" id="progress-bar-container">
+				<div id="progress-bar" style="background-color:#ff4545;width:0%;height:100%;top:0;"></div>
+			</div>
+		</div>
+	</div>
+<!-- Cloudflare Pages Analytics --><script defer="" src="js/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;67860e5b6f804025a1b0f2608917641e&quot;}"></script><!-- Cloudflare Pages Analytics --><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c215e80c929deb',t:'MTc5NzYzNzk5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c215e80c929deb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;132e8910ad8e4fdcb7dfb31a0c6889d4&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}"></script>
+
+
+</body></html>
